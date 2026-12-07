@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clare Muhindo Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a working journalist's clippings file
+   IDEA the byline archive of a newspaper, ordered by date, newest first
+   PICTURE a career band at true time scale, 2016 to 2026, one colour per employer
+   COLOUR white ground, ink, masthead red accent, one colour per newsroom/employer
+   TYPE Newsreader for headings, Inter for text
+   LAYOUT name and links across the top, career band full width beneath, then dated sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#151515,#ecebe8);--mute:light-dark(#5c5f66,#a7a9ad);--rule:light-dark(#dcdcdc,#2e3033);--red:light-dark(#c8102e,#ff5a6e);--card:light-dark(#f6f6f4,#1b1c1e);--c1:#c8102e;--c2:#1f6f8b;--c3:#2b8a3e;--c4:#6a4c93;--c5:#9a9da3;--c6:#d98e04}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:3px solid var(--ink)}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.mast h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.role{font-size:18px;color:var(--mute);margin:8px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--bg)}
+.links a:hover,.links a:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+.links a.main{background:var(--red);border-color:var(--red);color:#fff}
+.mail{margin-top:10px;font-size:15px;color:var(--mute);text-align:right}
+@media(max-width:700px){.mast{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.mail{text-align:left}}
+</style>
+<header class="band top">
+ <div class="wrap mast">
+  <div>
+   <h1>Clare Muhindo</h1>
+   <p class="role">Journalist, editor and communications specialist. Uganda, now based in Tokyo.</p>
+  </div>
+  <div>
+   <nav class="links" aria-label="Profiles">
+    <a class="main" href="https://drive.google.com/drive/folders/1t9IZeljJPbDSkxgG5EDVfAnU07YBUNNl">Work samples (Drive)</a>
+    <a href="https://www.linkedin.com/in/clare-muhindo-33040a43/">LinkedIn</a>
+   </nav>
+   <p class="mail">claremuhindo.k@gmail.com</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.career h2{font-size:28px;margin-bottom:6px}
+.career p.lede{margin:0 0 22px;color:var(--mute);max-width:70ch}
+.track{position:relative;height:auto}
+.lane{position:relative;height:54px;margin-bottom:8px}
+.seg{position:absolute;top:0;height:100%;border-radius:6px;color:#fff;padding:6px 10px;font-size:13px;line-height:1.25;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:center}
+.seg b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg span{opacity:.9;white-space:nowrap}
+.seg:hover,.seg:focus-visible{filter:brightness(1.12);outline:2px solid var(--ink);outline-offset:2px}
+.years{position:relative;height:22px;border-top:1px solid var(--rule);margin-top:4px}
+.years i{position:absolute;top:4px;font-style:normal;font-size:13px;color:var(--mute);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.keyrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.keyrow span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--k)}
+@media(max-width:600px){.seg span{display:none}.lane{height:44px}.years i:nth-child(even){display:none}}
+</style>
+<section class="band career" id="career" aria-labelledby="ct">
+ <div class="wrap">
+  <h2 id="ct">Ten years of work, from newsroom to fellowship</h2>
+  <p class="lede">Each bar covers the real dates of a job. Click one to jump to the work from that period.</p>
+  <div class="track" id="track"></div>
+  <div class="keyrow">
+   <span style="--k:var(--c1)">Daily Monitor and its sites</span>
+   <span style="--k:var(--c2)">African Centre for Media Excellence</span>
+   <span style="--k:var(--c3)">International Rescue Committee</span>
+   <span style="--k:var(--c4)">Fellowship and study</span>
+   <span style="--k:var(--c6)">Teaching in Tokyo</span>
+   <span style="--k:var(--c5)">Career break</span>
+  </div>
+ </div>
+</section>
+
+<style>
+.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.jump a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:14px;font-weight:500;text-decoration:none;border-radius:6px}
+.jump a:hover,.jump a:focus-visible{background:var(--card);outline:none}
+@media(max-width:900px){.jump{position:static}}
+</style>
+<nav class="jump" aria-label="Sections"><div class="wrap">
+ <a href="#research">Research and digital rights</a>
+ <a href="#irc">IRC Signpost Uganda</a>
+ <a href="#acme">ACME</a>
+ <a href="#monitor">Daily Monitor</a>
+ <a href="#archives">Full archives</a>
+</div></nav>
+
+<style>
+.sec{border-bottom:1px solid var(--rule)}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.sec h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.when{display:inline-block;font-size:14px;font-weight:600;color:#fff;background:var(--k);border-radius:4px;padding:2px 8px;margin-bottom:12px}
+.side p{margin:0 0 10px;color:var(--mute)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+.items li:first-child{border-top:0;padding-top:0}
+.items time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.items a{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:500;line-height:1.25;text-decoration:none}
+.items a:hover,.items a:focus-visible{color:var(--red);text-decoration:underline;outline:none}
+.items small{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.sub{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin:22px 0 4px}
+@media(max-width:760px){.sec .wrap{grid-template-columns:minmax(0,1fr)}.items li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<main id="sections"></main>
+
+<style>
+.foot{background:var(--ink);color:var(--bg)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+.foot p{margin:0}
+.foot a{color:inherit}
+</style>
+<footer class="band foot">
+ <div class="wrap">
+  <p><strong>Clare Muhindo</strong> · claremuhindo.k@gmail.com · Tokyo, Japan</p>
+  <p>Links point to the original publishers. Updated December 2026.</p>
+ </div>
+</footer>
+
+<script>
+{
+const jobs=[
+ {lane:0,s:2016.58,e:2020.30,c:'--c1',t:'Daily Monitor',d:'Social media specialist',to:'#monitor'},
+ {lane:0,s:2020.37,e:2023.55,c:'--c2',t:'ACME',d:'Trainer and content producer',to:'#acme'},
+ {lane:0,s:2023.58,e:2025.25,c:'--c3',t:'IRC Signpost Uganda',d:'Manager, then remote consultant',to:'#irc'},
+ {lane:0,s:2025.25,e:2026.66,c:'--c5',t:'Career break',d:'Moved to Tokyo',to:'#career'},
+ {lane:0,s:2026.66,e:2026.95,c:'--c6',t:'TGG',d:'English teacher',to:'#career'},
+ {lane:1,s:2023.58,e:2024.5,c:'--c4',t:'OILs fellowship',d:'CIPE, NDI, CIMA',to:'#research'},
+ {lane:1,s:2023.0,e:2024.95,c:'--c4',t:'',d:'',to:'#research',skip:true}
+];
+const lo=2016,hi=2027,pct=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+const lanes=[[],[]];
+jobs.filter(j=>!j.skip).forEach(j=>lanes[j.lane].push(`<a class="seg" href="${j.to}" style="left:${pct(j.s)}%;width:calc(${pct(j.e)-pct(j.s)}% - 3px);background:var(${j.c})"><b>${j.t}</b><span>${j.d}</span></a>`));
+let yrs='';for(let y=lo;y<=hi;y++)yrs+=`<i style="left:${pct(y)}%">${y}</i>`;
+document.getElementById('track').innerHTML=lanes.map(l=>`<div class="lane">${l.join('')}</div>`).join('')+`<div class="years">${yrs}</div>`;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const secs=[
+ {id:'research',k:'--c4',h:'Research and digital rights',when:'2023 – 2025',side:['Fellow of the Open Internet for Democracy Leaders Program (CIPE, NDI and CIMA). Interviewed ICT and information ministers and policymakers from Uganda, Tanzania, Namibia, Malawi, Nigeria and the DRC about how civil society can work with governments on digital policy.','Presented the findings at the Forum on Internet Freedom in Africa 2024 in Dakar, and took part in sessions on AI at the 2023 Internet Governance Forum in Kyoto.'],
+  groups:[{items:[
+   ['2025','Investigating the role of data analytics in news production and distribution: a case of Nation Media Group, Uganda','Capstone research, Aga Khan University Graduate School of Media and Communications','https://ecommons.aku.edu/cgi/viewcontent.cgi?article=3281&context=theses_dissertations'],
+   ['Sep 2024','Forum on Internet Freedom in Africa (FIFAfrica24), Dakar','Event overview from the organisers, CIPESA','https://cipesa.org/2024/09/delegates-gather-in-dakar-for-fifafrica24-make-a-call-for-enhanced-digital-democracy-and-inclusion-in-africa/']
+  ]}]},
+ {id:'irc',k:'--c3',h:'IRC Signpost Uganda (Tubulire.Info)',when:'Aug 2023 – Mar 2025',side:['First person hired for Signpost Uganda, a new International Rescue Committee information service for refugees, asylum seekers and host communities. Recruited the team and set up the service, which reached 157,946 people from March to June 2024.','Managed the editorial work behind the help centre below, with articles in English, French, Swahili, Somali, Lingala and Kirundi.'],
+  groups:[{items:[
+   ['2023 – 2025','Tubulire.Info help centre','The service’s public website of help articles for refugees in Uganda','https://signpost-uganda.zendesk.com/hc/en-us/articles/13564343792669-Welcome-to-Tubulire-Info'],
+   ['2024','Shared victory: the synergy of IRC’s Re:BUiLD program and Signpost in East Africa','IRC Re:BUiLD blog, by Nathan Tibaku, on joint work with Tubulire.Info','https://rebuild.rescue.org/blog/shared-victory-synergy-ircs-rebuild-program-and-signpost-east-africa'],
+   ['','About Signpost','IRC overview of the Signpost programme','https://www.rescue.org/article/impact-signpost-bridging-information-gap-people-crisis']
+  ]}]},
+ {id:'acme',k:'--c2',h:'African Centre for Media Excellence',when:'May 2020 – Jul 2023',side:['Online content producer and digital media trainer. Wrote and edited news on media freedom, research and training for ACME’s website, and ran about 25 workshops for journalists.','Interviewed on RX Radio in 2022 about accuracy and ethics in Ugandan journalism.'],
+  groups:[{label:'Writing',items:[
+   ['17 Oct 2022','New computer misuse law threatens freedom of expression, activists say','acme-ug.org','https://acme-ug.org/2022/10/17/new-computer-misuse-law-threatens-freedom-of-expression-activists-say/'],
+   ['28 Jul 2022','‘Horse-race’ reporting dominates Kenyan media coverage of 2022 elections','acme-ug.org','https://acme-ug.org/2022/07/28/horse-race-reporting-dominates-kenyan-media-coverage-of-2022-elections/'],
+   ['30 Mar 2022','Report launch: media freedom and threats against journalists in East Africa during the Covid-19 pandemic','acme-ug.org','https://acme-ug.org/2022/03/30/report-launch-media-freedom-and-threats-against-journalists-in-east-africa-during-the-covid-19-pandemic/'],
+   ['22 Dec 2021','A portrait of Ugandan journalists in turbulent times','acme-ug.org, on ACME’s first national journalists’ survey','https://acme-ug.org/2021/12/22/a-portrait-of-ugandan-journalists-in-turbulent-times/'],
+   ['28 Jul 2021','Resources for combating sexual harassment in the newsroom','acme-ug.org','https://acme-ug.org/2021/07/28/resources-for-combating-sexual-harassment-in-the-newsroom/'],
+   ['18 Jan 2021','How internet shutdown curtailed media coverage of elections in Uganda','acme-ug.org','https://acme-ug.org/2021/01/18/how-internet-shutdown-curtailed-media-coverage-of-elections-in-uganda/'],
+   ['9 Sep 2020','Op-ed: UCC’s latest directive on online content producer registration arrives with a shadow','acme-ug.org, with Raymond Mpubani','https://acme-ug.org/2020/09/09/op-ed-uccs-latest-directive-on-online-content-producer-registration-arrives-with-a-shadow/'],
+   ['2 Jun 2020','Covid-19 sounds the death knell for local language newspapers','acme-ug.org','https://acme-ug.org/2020/06/02/covid-19-sounds-the-death-knell-for-local-language-newspapers/']
+  ]},{label:'Media',items:[
+   ['26 Apr 2022','The desire to break news first has crippled journalism ethics','RX Radio, on the Fatboy Show','https://www.rxradio.ug/amp/the-desire-to-break-news-first-has-crippled-journalism-ethics-claire-muhundo-content-producer']
+  ]}]},
+ {id:'monitor',k:'--c1',h:'Daily Monitor, NTV, KFM and Sqoop',when:'2016 – 2020',side:['Social media specialist and writer at Monitor Publications, part of Nation Media Group. Stories ran in the Daily Monitor and across the group’s sites, including NTV Uganda, KFM and Sqoop, and were picked up by AllAfrica.','A selection is below. The full lists are in the archives section.'],
+  groups:[{label:'News and features',items:[
+   ['19 Jan 2020','Prof Monica Chibita: From teacher of English to Professor of journalism','Daily Monitor','https://www.monitor.co.ug/uganda/news/education/prof-monica-chibita-from-teacher-of-english-to-professor-of-journalism-7116674'],
+   ['13 Feb 2020','122,000 students miss admission to A-Level and vocational institutes','Daily Monitor, also on AllAfrica','https://muckrack.com/link/meGDU/122000-students-miss-admission-to-a-level-and-vocational'],
+   ['28 Jan 2020','Ugandan climate activist gets Twitter verification after ‘racist’ photo crop','Daily Monitor, also on AllAfrica','https://muckrack.com/link/SRZ8F/ugandan-climate-activist-gets-twitter-verification-after'],
+   ['16 Dec 2019','Passport application process digitalised','Daily Monitor, also on NTV Uganda and AllAfrica','https://muckrack.com/link/ENEeK/passport-application-process-digitalised'],
+   ['16 Dec 2019','BUSTED: Appointed ministers plagiarize gratitude message','Daily Monitor, also on AllAfrica','https://muckrack.com/link/ENuRy/busted-appointed-ministers-plagiarize-gratitude-message'],
+   ['2 Oct 2019','Uganda Airlines cuts flight time to Burundi by seven hours','Daily Monitor, also on AllAfrica','https://muckrack.com/link/nCL5A/uganda-airlines-cuts-flight-time-to-burundi-by-seven-hours'],
+   ['30 Sep 2019','Journey to becoming the first journalism professor','Daily Monitor','https://www.monitor.co.ug/uganda/news/education/journey-to-becoming-the-first-journalism-professor-7116672'],
+   ['28 May 2017','Loan scheme: How ready are beneficiaries to pay back?','Daily Monitor','https://www.monitor.co.ug/uganda/news/education/loan-scheme-how-ready-are-beneficiaries-to-pay-back--7130278'],
+   ['15 May 2017','Mercenaries killing the quality of graduates','Daily Monitor','https://www.monitor.co.ug/uganda/news/education/mercenaries-killing-the-quality-of-graduates-7130230']
+  ]},{label:'Lifestyle (Sqoop)',items:[
+   ['12 Nov 2019','Uganda’s Namatovu is second runner-up Miss International 2019','sqoop.co.ug','https://www.sqoop.co.ug/201911/four-one-one/ugandas-namatovu-is-second-runner-up-miss-international-2019.html'],
+   ['11 Oct 2019','The different people you will find at the airport','sqoop.co.ug','https://www.sqoop.co.ug/201910/four-one-one/the-different-people-you-will-find-at-the-airport.html'],
+   ['15 Aug 2019','Trolled for carrying metallic suitcase, Suubi gets scholarship to study engineering','sqoop.co.ug','https://www.sqoop.co.ug/201908/four-one-one/mocked-for-carrying-metallic-suitcase-suubi-gets-scholarship-to-study-engineering.html']
+  ]}]},
+ {id:'archives',k:'--c5',h:'Full archives and profiles',when:'All years',side:['Complete lists kept by the publishers, plus her own folder of work samples.'],
+  groups:[{items:[
+   ['','Work samples folder','Google Drive, curated by Clare','https://drive.google.com/drive/folders/1t9IZeljJPbDSkxgG5EDVfAnU07YBUNNl'],
+   ['','Daily Monitor author page','monitor.co.ug','https://www.monitor.co.ug/uganda/clare-muhindo-6527844'],
+   ['','Sqoop author archive','sqoop.co.ug','https://www.sqoop.co.ug/author/cmuhindo'],
+   ['','Articles across outlets','Muck Rack: Daily Monitor, New Vision, NTV Uganda, KFM, AllAfrica and ACME','https://muckrack.com/clare-muhindo/articles'],
+   ['','LinkedIn profile','linkedin.com','https://www.linkedin.com/in/clare-muhindo-33040a43/']
+  ]}]}
+];
+document.getElementById('sections').innerHTML=secs.map(s=>`<section class="band sec" id="${s.id}" aria-labelledby="${s.id}-h"><div class="wrap">
+ <div class="side"><span class="when" style="--k:var(${s.k})">${esc(s.when)}</span><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.side.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+ <div>${s.groups.map(g=>`${g.label?`<p class="sub">${esc(g.label)}</p>`:''}<ul class="items">${g.items.map(([d,t,src,u])=>`<li><time>${esc(d)}</time><div><a href="${esc(u)}">${esc(t)}</a><small>${esc(src)}</small></div></li>`).join('')}</ul>`).join('')}</div>
+</div></section>`).join('');
+}
+</script>
+</body>
+</html>
