@@ -93,6 +93,7 @@ a{color:inherit}
  <a href="#irc">IRC Signpost Uganda</a>
  <a href="#acme">ACME</a>
  <a href="#monitor">Daily Monitor</a>
+ <a href="#education">Education</a>
  <a href="#archives">Full archives</a>
 </div></nav>
 
@@ -106,7 +107,7 @@ a{color:inherit}
 .items li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
 .items li:first-child{border-top:0;padding-top:0}
 .items time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
-.items a{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:500;line-height:1.25;text-decoration:none}
+.items .nl,.items a{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:500;line-height:1.25;text-decoration:none}
 .items a:hover,.items a:focus-visible{color:var(--red);text-decoration:underline;outline:none}
 .items small{display:block;font-size:14px;color:var(--mute);margin-top:3px}
 .sub{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin:22px 0 4px}
@@ -183,6 +184,12 @@ const secs=[
    ['11 Oct 2019','The different people you will find at the airport','sqoop.co.ug','https://www.sqoop.co.ug/201910/four-one-one/the-different-people-you-will-find-at-the-airport.html'],
    ['15 Aug 2019','Trolled for carrying metallic suitcase, Suubi gets scholarship to study engineering','sqoop.co.ug','https://www.sqoop.co.ug/201908/four-one-one/mocked-for-carrying-metallic-suitcase-suubi-gets-scholarship-to-study-engineering.html']
   ]}]},
+{id:'education',k:'--c6',h:'Education',when:'2011 \u2013 2025',side:['Two master\u2019s degrees in media and journalism, from Aga Khan University in Nairobi and Makerere University in Kampala.'],
+  groups:[{items:[
+   ['Graduated 2025','MA in Journalism and Communication','Makerere University, Uganda. Thesis on humour and rhetoric in political cartoons during Uganda\u2019s 2021 general election',''],
+   ['2023 \u2013 2024','Executive Master\u2019s in Media Leadership and Innovation','Aga Khan University, Graduate School of Media and Communications, Kenya. Capstone on data analytics in news production at Nation Media Group (linked)','https://ecommons.aku.edu/cgi/viewcontent.cgi?article=3281&context=theses_dissertations'],
+   ['2011 \u2013 2015','Bachelor of Journalism and Communication','Makerere University, Uganda','']
+  ]}]},
  {id:'archives',k:'--c5',h:'Full archives and profiles',when:'All years',side:['Complete lists kept by the publishers, plus her own folder of work samples.'],
   groups:[{items:[
    ['','Work samples folder','Google Drive, curated by Clare','https://drive.google.com/drive/folders/1t9IZeljJPbDSkxgG5EDVfAnU07YBUNNl'],
@@ -194,7 +201,7 @@ const secs=[
 ];
 document.getElementById('sections').innerHTML=secs.map(s=>`<section class="band sec" id="${s.id}" aria-labelledby="${s.id}-h"><div class="wrap">
  <div class="side"><span class="when" style="--k:var(${s.k})">${esc(s.when)}</span><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.side.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
- <div>${s.groups.map(g=>`${g.label?`<p class="sub">${esc(g.label)}</p>`:''}<ul class="items">${g.items.map(([d,t,src,u])=>`<li><time>${esc(d)}</time><div><a href="${esc(u)}">${esc(t)}</a><small>${esc(src)}</small></div></li>`).join('')}</ul>`).join('')}</div>
+ <div>${s.groups.map(g=>`${g.label?`<p class="sub">${esc(g.label)}</p>`:''}<ul class="items">${g.items.map(([d,t,src,u])=>`<li><time>${esc(d)}</time><div>${u?`<a href="${esc(u)}">${esc(t)}</a>`:`<span class="nl">${esc(t)}</span>`}<small>${esc(src)}</small></div></li>`).join('')}</ul>`).join('')}</div>
 </div></section>`).join('');
 }
 </script>
