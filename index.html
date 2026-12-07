@@ -58,31 +58,26 @@ a{color:inherit}
 <style>
 .career h2{font-size:28px;margin-bottom:6px}
 .career p.lede{margin:0 0 22px;color:var(--mute);max-width:70ch}
-.track{position:relative;height:auto}
-.lane{position:relative;height:54px;margin-bottom:8px}
-.seg{position:absolute;top:0;height:100%;border-radius:6px;color:#fff;padding:6px 10px;font-size:13px;line-height:1.25;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:center}
-.seg b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg span{opacity:.9;white-space:nowrap}
-.seg:hover,.seg:focus-visible{filter:brightness(1.12);outline:2px solid var(--ink);outline-offset:2px}
-.years{position:relative;height:22px;border-top:1px solid var(--rule);margin-top:4px}
-.years i{position:absolute;top:4px;font-style:normal;font-size:13px;color:var(--mute);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.track{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;color:inherit;border-radius:6px}
+.row:hover .bar,.row:focus-visible .bar{filter:brightness(1.15)}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lab b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.lab span{font-size:13px;color:var(--mute);white-space:nowrap}
+.rail{position:relative;height:22px;background:var(--card);border-radius:4px}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px;min-width:6px}
+.years{position:relative;height:22px;margin-left:calc(18em + 16px);margin-top:2px}
+.years i:first-child{transform:none}.years i:last-child{transform:translateX(-100%)}
+.years i{position:absolute;top:2px;font-style:normal;font-size:13px;color:var(--mute);transform:translateX(-50%);font-variant-numeric:tabular-nums}
 .keyrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
 .keyrow span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--k)}
-@media(max-width:600px){.seg span{display:none}.lane{height:44px}.years i:nth-child(even){display:none}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}.years{margin-left:0}.years i:nth-child(even){display:none}}
 </style>
 <section class="band career" id="career" aria-labelledby="ct">
  <div class="wrap">
   <h2 id="ct">Ten years of work, from newsroom to fellowship</h2>
-  <p class="lede">Each bar covers the real dates of a job. Click one to jump to the work from that period.</p>
+  <p class="lede">Each bar shows the real dates of a role. Click a row to see the work from that period.</p>
   <div class="track" id="track"></div>
-  <div class="keyrow">
-   <span style="--k:var(--c1)">Daily Monitor and its sites</span>
-   <span style="--k:var(--c2)">African Centre for Media Excellence</span>
-   <span style="--k:var(--c3)">International Rescue Committee</span>
-   <span style="--k:var(--c4)">Fellowship and study</span>
-   <span style="--k:var(--c6)">Teaching in Tokyo</span>
-   <span style="--k:var(--c5)">Career break</span>
-  </div>
  </div>
 </section>
 
@@ -135,19 +130,16 @@ a{color:inherit}
 <script>
 {
 const jobs=[
- {lane:0,s:2016.58,e:2020.30,c:'--c1',t:'Daily Monitor',d:'Social media specialist',to:'#monitor'},
- {lane:0,s:2020.37,e:2023.55,c:'--c2',t:'ACME',d:'Trainer and content producer',to:'#acme'},
- {lane:0,s:2023.58,e:2025.25,c:'--c3',t:'IRC Signpost Uganda',d:'Manager, then remote consultant',to:'#irc'},
- {lane:0,s:2025.25,e:2026.66,c:'--c5',t:'Career break',d:'Moved to Tokyo',to:'#career'},
- {lane:0,s:2026.66,e:2026.95,c:'--c6',t:'TGG',d:'English teacher',to:'#career'},
- {lane:1,s:2023.58,e:2024.5,c:'--c4',t:'OILs fellowship',d:'CIPE, NDI, CIMA',to:'#research'},
- {lane:1,s:2023.0,e:2024.95,c:'--c4',t:'',d:'',to:'#research',skip:true}
+ {s:2016.58,e:2020.30,c:'--c1',t:'Daily Monitor',d:'Aug 2016 \u2013 Apr 2020',to:'#monitor'},
+ {s:2020.37,e:2023.55,c:'--c2',t:'African Centre for Media Excellence',d:'May 2020 \u2013 Jul 2023',to:'#acme'},
+ {s:2023.58,e:2024.5,c:'--c4',t:'Open Internet for Democracy fellowship',d:'Aug 2023 \u2013 Jun 2024',to:'#research'},
+ {s:2023.58,e:2025.25,c:'--c3',t:'IRC Signpost Uganda',d:'Aug 2023 \u2013 Mar 2025',to:'#irc'},
+ {s:2025.25,e:2026.66,c:'--c5',t:'Career break, moved to Tokyo',d:'Apr 2025 \u2013 Aug 2026',to:'#career'},
+ {s:2026.66,e:2026.95,c:'--c6',t:'Tokyo Global Gateway',d:'Sep 2026 \u2013 now',to:'#career'}
 ];
 const lo=2016,hi=2027,pct=v=>((v-lo)/(hi-lo)*100).toFixed(2);
-const lanes=[[],[]];
-jobs.filter(j=>!j.skip).forEach(j=>lanes[j.lane].push(`<a class="seg" href="${j.to}" style="left:${pct(j.s)}%;width:calc(${pct(j.e)-pct(j.s)}% - 3px);background:var(${j.c})"><b>${j.t}</b><span>${j.d}</span></a>`));
 let yrs='';for(let y=lo;y<=hi;y++)yrs+=`<i style="left:${pct(y)}%">${y}</i>`;
-document.getElementById('track').innerHTML=lanes.map(l=>`<div class="lane">${l.join('')}</div>`).join('')+`<div class="years">${yrs}</div>`;
+document.getElementById('track').innerHTML=jobs.map(j=>`<a class="row" href="${j.to}"><div class="lab"><b>${j.t}</b><span>${j.d}</span></div><div class="rail"><div class="bar" style="left:${pct(j.s)}%;width:${(pct(j.e)-pct(j.s)).toFixed(2)}%;background:var(${j.c})"></div></div></a>`).join('')+`<div class="years">${yrs}</div>`;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secs=[
