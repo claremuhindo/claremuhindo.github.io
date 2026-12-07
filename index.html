@@ -13,7 +13,7 @@
    COLOUR white ground, ink, masthead red accent, one colour per newsroom/employer
    TYPE Newsreader for headings, Inter for text
    LAYOUT name and links across the top, career band full width beneath, then dated sections */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#151515,#ecebe8);--mute:light-dark(#5c5f66,#a7a9ad);--rule:light-dark(#dcdcdc,#2e3033);--red:light-dark(#c8102e,#ff5a6e);--card:light-dark(#f6f6f4,#1b1c1e);--c1:#c8102e;--c2:#1f6f8b;--c3:#2b8a3e;--c4:#6a4c93;--c5:#9a9da3;--c6:#d98e04}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#151515,#ecebe8);--mute:light-dark(#5c5f66,#a7a9ad);--rule:light-dark(#dcdcdc,#2e3033);--red:light-dark(#c8102e,#ff5a6e);--card:light-dark(#f6f6f4,#1b1c1e);--c1:#c8102e;--c2:#1f6f8b;--c3:#2b8a3e;--c4:#6a4c93;--c5:#9a9da3;--c6:#d98e04;--c7:#b5541c;--c8:#0f766e;--c9:#5aa6c4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -75,7 +75,7 @@ a{color:inherit}
 </style>
 <section class="band career" id="career" aria-labelledby="ct">
  <div class="wrap">
-  <h2 id="ct">Ten years of work, from newsroom to fellowship</h2>
+  <h2 id="ct">Twelve years of work, from newsroom to fellowship</h2>
   <p class="lede">Each bar shows the real dates of a role. Click a row to see the work from that period.</p>
   <div class="track" id="track"></div>
  </div>
@@ -92,7 +92,9 @@ a{color:inherit}
  <a href="#research">Research and digital rights</a>
  <a href="#irc">International Rescue Committee</a>
  <a href="#acme">ACME</a>
+ <a href="#dw">DW Akademie</a>
  <a href="#monitor">Daily Monitor</a>
+ <a href="#newvision">New Vision</a>
  <a href="#education">Education</a>
  <a href="#archives">Full archives</a>
 </div></nav>
@@ -112,6 +114,11 @@ a{color:inherit}
 .items small{display:block;font-size:14px;color:var(--mute);margin-top:3px}
 .sub{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin:22px 0 4px}
 @media(max-width:760px){.sec .wrap{grid-template-columns:minmax(0,1fr)}.items li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.clips a{display:block;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.clips img{display:block;width:100%;height:auto}
+.clips a:hover,.clips a:focus-visible{border-color:var(--red);outline:none}
+.clipcap{font-size:14px;color:var(--mute);margin:-8px 0 18px}
 </style>
 <main id="sections"></main>
 
@@ -131,14 +138,17 @@ a{color:inherit}
 <script>
 {
 const jobs=[
- {s:2016.58,e:2020.30,c:'--c1',t:'Daily Monitor',d:'Aug 2016 \u2013 Apr 2020',to:'#monitor'},
- {s:2020.37,e:2023.55,c:'--c2',t:'African Centre for Media Excellence',d:'May 2020 \u2013 Jul 2023',to:'#acme'},
+ {s:2014.42,e:2016.55,c:'--c7',t:'New Vision, Reporter',d:'Jun 2014 \u2013 Jul 2016',to:'#newvision'},
+ {s:2016.58,e:2020.38,c:'--c1',t:'Daily Monitor, Social Media Specialist',d:'Aug 2016 \u2013 May 2020',to:'#monitor'},
+ {s:2020.37,e:2023.55,c:'--c2',t:'African Centre for Media Excellence, Online Content Producer',d:'May 2020 \u2013 Jul 2023',to:'#acme'},
+ {s:2021.83,e:2022.46,c:'--c8',t:'DW Akademie, Media Viability Consultant',d:'Nov 2021 \u2013 Jun 2022',to:'#dw'},
+ {s:2022.83,e:2023.55,c:'--c9',t:'ACME, Project Officer, Road Safety',d:'Nov 2022 \u2013 Jul 2023',to:'#acme'},
  {s:2023.58,e:2024.5,c:'--c4',t:'Open Internet for Democracy fellowship',d:'Aug 2023 \u2013 Jun 2024',to:'#research'},
- {s:2023.58,e:2025.25,c:'--c3',t:'International Rescue Committee (IRC), Signpost Manager',d:'Aug 2023 \u2013 Mar 2025',to:'#irc'},
- {s:2025.25,e:2026.66,c:'--c5',t:'Career break, moved to Tokyo',d:'Apr 2025 \u2013 Aug 2026',to:'#career'},
+ {s:2023.58,e:2025.13,c:'--c3',t:'International Rescue Committee (IRC), Signpost Manager',d:'Aug 2023 \u2013 Feb 2025',to:'#irc'},
+ {s:2025.17,e:2026.66,c:'--c5',t:'Career break, moved to Tokyo',d:'Mar 2025 \u2013 Aug 2026',to:'#career'},
  {s:2026.66,e:2026.95,c:'--c6',t:'Tokyo Global Gateway',d:'Sep 2026 \u2013 now',to:'#career'}
 ];
-const lo=2016,hi=2027,pct=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+const lo=2014,hi=2027,pct=v=>((v-lo)/(hi-lo)*100).toFixed(2);
 let yrs='';for(let y=lo;y<=hi;y++)yrs+=`<i style="left:${pct(y)}%">${y}</i>`;
 document.getElementById('track').innerHTML=jobs.map(j=>`<a class="row" href="${j.to}"><div class="lab"><b>${j.t}</b><span>${j.d}</span></div><div class="rail"><div class="bar" style="left:${pct(j.s)}%;width:${(pct(j.e)-pct(j.s)).toFixed(2)}%;background:var(${j.c})"></div></div></a>`).join('')+`<div class="years">${yrs}</div>`;
 
@@ -149,13 +159,13 @@ const secs=[
    ['2025','Investigating the role of data analytics in news production and distribution: a case of Nation Media Group, Uganda','Capstone research, Aga Khan University Graduate School of Media and Communications','https://ecommons.aku.edu/cgi/viewcontent.cgi?article=3281&context=theses_dissertations'],
    ['Sep 2024','Forum on Internet Freedom in Africa (FIFAfrica24), Dakar','Event overview from the organisers, CIPESA','https://cipesa.org/2024/09/delegates-gather-in-dakar-for-fifafrica24-make-a-call-for-enhanced-digital-democracy-and-inclusion-in-africa/']
   ]}]},
- {id:'irc',k:'--c3',h:'International Rescue Committee (IRC)',when:'Aug 2023 – Mar 2025',side:['Signpost Manager for Tubulire.Info, the IRC\u2019s information service for refugees, asylum seekers and host communities in Uganda. She joined while the project was still at the concept stage, hired and led the team, and built the service, which reached 157,946 people from March to June 2024.','Managed the editorial work behind the help centre below, with articles in English, French, Swahili, Somali, Lingala and Kirundi.'],
+ {id:'irc',k:'--c3',h:'International Rescue Committee (IRC)',when:'Aug 2023 – Feb 2025',side:['Signpost Manager for Tubulire.Info, the IRC\u2019s information service for refugees, asylum seekers and host communities in Uganda. She joined while the project was still at the concept stage, hired and led a 14-member team, and built the service, which reached 157,946 people from March to June 2024.','Managed the editorial work behind the help centre below, with articles in English, French, Swahili, Somali, Lingala and Kirundi.'],
   groups:[{items:[
    ['2023 – 2025','Tubulire.Info help centre','The service’s public website of help articles for refugees in Uganda','https://signpost-uganda.zendesk.com/hc/en-us/articles/13564343792669-Welcome-to-Tubulire-Info'],
    ['2024','Shared victory: the synergy of IRC’s Re:BUiLD program and Signpost in East Africa','IRC Re:BUiLD blog, by Nathan Tibaku, on joint work with Tubulire.Info','https://rebuild.rescue.org/blog/shared-victory-synergy-ircs-rebuild-program-and-signpost-east-africa'],
    ['','About Signpost','IRC overview of the Signpost programme','https://www.rescue.org/article/impact-signpost-bridging-information-gap-people-crisis']
   ]}]},
- {id:'acme',k:'--c2',h:'African Centre for Media Excellence',when:'May 2020 – Jul 2023',side:['Online content producer and digital media trainer. Wrote and edited news on media freedom, research and training for ACME’s website, and ran about 25 workshops for journalists.','Interviewed on RX Radio in 2022 about accuracy and ethics in Ugandan journalism.'],
+ {id:'acme',k:'--c2',h:'African Centre for Media Excellence',when:'May 2020 \u2013 Jul 2023',side:['Online content producer and digital media trainer. Wrote and edited news on media freedom, research and training for ACME\u2019s website, and ran about 25 workshops for journalists.','From November 2022 she also ran ACME\u2019s road safety journalism project, supported by the Global Road Safety Partnership. She trained 30 journalists and content creators, built a public dataset of ten years of road crash figures from police reports, and spoke about the project on 8 radio talk shows and 4 TV panels.'],
   groups:[{label:'Writing',items:[
    ['17 Oct 2022','New computer misuse law threatens freedom of expression, activists say','acme-ug.org','https://acme-ug.org/2022/10/17/new-computer-misuse-law-threatens-freedom-of-expression-activists-say/'],
    ['28 Jul 2022','‘Horse-race’ reporting dominates Kenyan media coverage of 2022 elections','acme-ug.org','https://acme-ug.org/2022/07/28/horse-race-reporting-dominates-kenyan-media-coverage-of-2022-elections/'],
@@ -166,7 +176,12 @@ const secs=[
    ['9 Sep 2020','Op-ed: UCC’s latest directive on online content producer registration arrives with a shadow','acme-ug.org, with Raymond Mpubani','https://acme-ug.org/2020/09/09/op-ed-uccs-latest-directive-on-online-content-producer-registration-arrives-with-a-shadow/'],
    ['2 Jun 2020','Covid-19 sounds the death knell for local language newspapers','acme-ug.org','https://acme-ug.org/2020/06/02/covid-19-sounds-the-death-knell-for-local-language-newspapers/']
   ]},{label:'Media',items:[
+   ['2023','The role of the media in ensuring road safety','Morning at NTV, as ACME\u2019s road safety programme officer','https://ntv.co.ug/ug/features/the-role-of-the-media-in-ensuring-road-safety-morning-at-ntv-4240248'],
    ['26 Apr 2022','The desire to break news first has crippled journalism ethics','RX Radio, on the Fatboy Show','https://www.rxradio.ug/amp/the-desire-to-break-news-first-has-crippled-journalism-ethics-claire-muhundo-content-producer']
+  ]}]},
+ {id:'dw',k:'--c8',h:'DW Akademie media viability consultancy',when:'Nov 2021 \u2013 Jun 2022',side:['Media viability consultant on the Media Futures East Africa project, run by DW Akademie in Uganda with Ultimate Multimedia Consult, The Innovation Village and Media Focus on Africa.'],
+  groups:[{items:[
+   ['','Mentoring a Kampala newspaper start-up','She assessed the business with its managing director, then trained staff and journalism students in audience research, digital publishing and analytics, news sourcing and HR. She introduced native advertising, and before the programme ended the paper signed its first sponsored-content deal.','']
   ]}]},
  {id:'monitor',k:'--c1',h:'Daily Monitor, NTV, KFM and Sqoop',when:'2016 – 2020',side:['Social media specialist and writer at Monitor Publications, part of Nation Media Group. Stories ran in the Daily Monitor and across the group’s sites, including NTV Uganda, KFM and Sqoop, and were picked up by AllAfrica.','A selection is below. The full lists are in the archives section.'],
   groups:[{label:'News and features',items:[
@@ -184,11 +199,21 @@ const secs=[
    ['11 Oct 2019','The different people you will find at the airport','sqoop.co.ug','https://www.sqoop.co.ug/201910/four-one-one/the-different-people-you-will-find-at-the-airport.html'],
    ['15 Aug 2019','Trolled for carrying metallic suitcase, Suubi gets scholarship to study engineering','sqoop.co.ug','https://www.sqoop.co.ug/201908/four-one-one/mocked-for-carrying-metallic-suitcase-suubi-gets-scholarship-to-study-engineering.html']
   ]}]},
+{id:'newvision',k:'--c7',h:'New Vision',when:'Jun 2014 \u2013 Jul 2016',side:['Reporter at New Vision, Uganda\u2019s national daily, published by Vision Group, writing news, features and investigative stories on health, education, courts and human rights.','Most of this work ran in print, so little of it is online. The pages below are scans of the printed paper.'],
+  clips:{cap:'Sunday Vision, 20 December 2015, pages 34 and 35. Click a page to read it at full size.',pages:[['clippings/sunday-vision-2015-12-20-fgm-p34.jpg','Sunday Vision page 34: The female genital mutilation fight rages on, by Clare Muhindo'],['clippings/sunday-vision-2015-12-20-fgm-p35.jpg','Sunday Vision page 35: continuation, with the law against FGM']]},
+  groups:[{label:'In print',items:[
+   ['20 Dec 2015','The female genital mutilation fight rages on','Sunday Vision, pages 34\u201335. Survivors from Sebei and Karamoja describe being cut, alongside what Uganda\u2019s 2010 anti-FGM law says (PDF of both pages)','clippings/sunday-vision-2015-12-20-fgm.pdf']
+  ]},{label:'Online',items:[
+   ['Oct 2015','Makerere student leaders oppose strike','newvision.co.ug','https://www.newvision.co.ug/news/1410151/makerere-student-leaders-oppose-strike'],
+   ['2014','Ugandan doctor dies of Ebola in Liberia','newvision.co.ug, with Taddeo Bwambale','https://www.newvision.co.ug/new_vision/news/1342263/ugandan-doctor-dies-ebola-liberia'],
+   ['','Lecturers oppose non-academic staff strike','newvision.co.ug, with Reginah Nalunga','https://www.newvision.co.ug/new_vision/news/1332154/lecturers-oppose-academic-staff-strike'],
+   ['','Hawkers jailed for selling merchandise on Kampala streets','newvision.co.ug','https://www.newvision.co.ug/new_vision/news/1342086/hawkers-jailed-selling-merchandise-kampala-streets']
+  ]}]},
 {id:'education',k:'--c6',h:'Education',when:'2011 \u2013 2025',side:['Two master\u2019s degrees in media and journalism, from Aga Khan University in Nairobi and Makerere University in Kampala.'],
   groups:[{items:[
-   ['Graduated 2025','MA in Journalism and Communication','Makerere University, Uganda. Thesis on humour and rhetoric in political cartoons during Uganda\u2019s 2021 general election',''],
-   ['2023 \u2013 2024','Executive Master\u2019s in Media Leadership and Innovation','Aga Khan University, Graduate School of Media and Communications, Kenya. Capstone on data analytics in news production at Nation Media Group (linked)','https://ecommons.aku.edu/cgi/viewcontent.cgi?article=3281&context=theses_dissertations'],
-   ['2011 \u2013 2015','Bachelor of Journalism and Communication','Makerere University, Uganda','']
+   ['2023 \u2013 2025','Executive Master\u2019s in Media Leadership and Innovation','Aga Khan University, Graduate School of Media and Communications, Kenya. Capstone on data analytics in news production at Nation Media Group (linked)','https://ecommons.aku.edu/cgi/viewcontent.cgi?article=3281&context=theses_dissertations'],
+['2019 \u2013 2021','MA in Journalism and Communication','Makerere University, Uganda. Thesis on humour and rhetoric in political cartoons during Uganda\u2019s 2021 general election',''],
+      ['2011 \u2013 2015','Bachelor of Journalism and Communication','Makerere University, Uganda','']
   ]}]},
  {id:'archives',k:'--c5',h:'Full archives and profiles',when:'All years',side:['Complete lists kept by the publishers, plus her own folder of work samples.'],
   groups:[{items:[
@@ -201,7 +226,7 @@ const secs=[
 ];
 document.getElementById('sections').innerHTML=secs.map(s=>`<section class="band sec" id="${s.id}" aria-labelledby="${s.id}-h"><div class="wrap">
  <div class="side"><span class="when" style="--k:var(${s.k})">${esc(s.when)}</span><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.side.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
- <div>${s.groups.map(g=>`${g.label?`<p class="sub">${esc(g.label)}</p>`:''}<ul class="items">${g.items.map(([d,t,src,u])=>`<li><time>${esc(d)}</time><div>${u?`<a href="${esc(u)}">${esc(t)}</a>`:`<span class="nl">${esc(t)}</span>`}<small>${esc(src)}</small></div></li>`).join('')}</ul>`).join('')}</div>
+ <div>${s.clips?`<div class="clips">${s.clips.pages.map(([src,alt])=>`<a href="${esc(src)}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" width="1256" height="1603"></a>`).join('')}</div><p class="clipcap">${esc(s.clips.cap)}</p>`:''}${s.groups.map(g=>`${g.label?`<p class="sub">${esc(g.label)}</p>`:''}<ul class="items">${g.items.map(([d,t,src,u])=>`<li><time>${esc(d)}</time><div>${u?`<a href="${esc(u)}">${esc(t)}</a>`:`<span class="nl">${esc(t)}</span>`}<small>${esc(src)}</small></div></li>`).join('')}</ul>`).join('')}</div>
 </div></section>`).join('');
 }
 </script>
